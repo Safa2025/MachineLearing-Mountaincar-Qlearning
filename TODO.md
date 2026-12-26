@@ -1,8 +1,7 @@
 # Points restant à compléter par l'équipe
 
-Marqueurs `[À COMPLÉTER : ...]` présents dans les livrables :
+Aucun marqueur `[À COMPLÉTER : ...]` ne reste dans les livrables (rôles et répartition des tâches retirés à la demande de l'équipe).
 
-1. **Rôles des membres** — `[À COMPLÉTER : rôle]` × 6 sur la diapositive 2 (`presentation/build_presentation.py`, bloc « 2. Membres »).
 
 Après modification : `python report\build_report.py` puis `python presentation\build_presentation.py`, et recopier les deux fichiers dans `submission/`.
 
