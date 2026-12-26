@@ -1,4 +1,5 @@
 """Outils de manipulation du template PPTX (texte, images, ordre, transitions, animations)."""
+
 from __future__ import annotations
 
 import copy
@@ -8,7 +9,13 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
-NAV = {"HOME": "ACCUEIL", "ABOUT": "À PROPOS", "SERVICE": "MÉTHODE", "CONTACT": "CONTACT", "LOGO": "ESPRIT · ML"}
+NAV = {
+    "HOME": "ACCUEIL",
+    "ABOUT": "À PROPOS",
+    "SERVICE": "MÉTHODE",
+    "CONTACT": "CONTACT",
+    "LOGO": "ESPRIT · ML",
+}
 
 
 def shape_by_text(slide, text: str):
@@ -26,8 +33,9 @@ def shape_by_id(slide, sid: int):
     raise KeyError(sid)
 
 
-def set_text(shape, lines, size: float | None = None, bold: bool | None = None,
-             bullet: str | None = None) -> None:
+def set_text(
+    shape, lines, size: float | None = None, bold: bool | None = None, bullet: str | None = None
+) -> None:
     """Remplace le texte en conservant la mise en forme du premier run/paragraphe."""
     if isinstance(lines, str):
         lines = [lines]
@@ -73,11 +81,13 @@ def delete(shape) -> None:
 def add_picture_fit(slide, path: str, left, top, width, height):
     """Ajoute une image centrée dans la boîte (rapport d'aspect conservé)."""
     from PIL import Image
+
     w, h = Image.open(path).size
     scale = min(width / w, height / h)
     pw, ph = w * scale, h * scale
-    return slide.shapes.add_picture(path, Inches(left + (width - pw) / 2),
-                                    Inches(top + (height - ph) / 2), Inches(pw), Inches(ph))
+    return slide.shapes.add_picture(
+        path, Inches(left + (width - pw) / 2), Inches(top + (height - ph) / 2), Inches(pw), Inches(ph)
+    )
 
 
 def translate_nav(slide, prs_slides) -> None:
@@ -144,7 +154,7 @@ def add_fade_animations(slide, shape_ids: list[int]) -> None:
         delay = "0"
         a, b, c, d = n(), n(), n(), n()
         pars.append(f'''<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="{delay if k == 0 else 0}"/></p:stCondLst><p:childTnLst>
-<p:par><p:cTn id="{b}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="{'afterEffect' if k else 'afterEffect'}">
+<p:par><p:cTn id="{b}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="{"afterEffect" if k else "afterEffect"}">
 <p:stCondLst><p:cond delay="{0 if k == 0 else 150}"/></p:stCondLst><p:childTnLst>
 <p:set><p:cBhvr><p:cTn id="{c}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>
 <p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{d}" dur="500"/><p:tgtEl><p:spTgt spid="{sid}"/></p:tgtEl></p:cBhvr></p:animEffect>
@@ -152,7 +162,7 @@ def add_fade_animations(slide, shape_ids: list[int]) -> None:
     xml = f'''<p:timing xmlns:p="{P_NS}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
 <p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>
 <p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>
-{''.join(pars)}
+{"".join(pars)}
 </p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn>
 <p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>
 <p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>
@@ -162,9 +172,21 @@ def add_fade_animations(slide, shape_ids: list[int]) -> None:
     (ext.addprevious(el) if ext is not None else sld.append(el))
 
 
-def add_textbox(slide, text_lines, left, top, width, height, size=18, color="FFFFFF",
-                font="Montserrat", bold=False, align=None):
+def add_textbox(
+    slide,
+    text_lines,
+    left,
+    top,
+    width,
+    height,
+    size=18,
+    color="FFFFFF",
+    font="Montserrat",
+    bold=False,
+    align=None,
+):
     from pptx.dml.color import RGBColor
+
     tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     tf = tb.text_frame
     tf.word_wrap = True
