@@ -36,10 +36,10 @@ Remarque F3 : en mode `--quick` (peu d'épisodes), toutes les configurations res
 | Présentation sur le template | Présent | `presentation/` |
 | VALIDATION_S13.md | Présent | racine |
 | Dossier submission/ | Présent | `submission/` (77,1 Mo) |
-| Rôles et contributions des membres | Partiel | Marqueurs `[À COMPLÉTER]` (voir TODO.md) |
+| Rôles des membres | Partiel | Marqueurs `[À COMPLÉTER]` (voir TODO.md) |
 
 ## 3. Points restants pour l'équipe
 
-1. Compléter les rôles (diapositive 2) et les contributions (annexe C du rapport), puis régénérer.
+1. Compléter les rôles (diapositive 2), puis régénérer la présentation. L'annexe « Répartition des tâches » a été retirée du rapport à la demande de l'équipe.
 2. Confirmer le nom de l'encadrante.
 3. Vérifier le rendu PPTX avec LibreOffice si l'évaluation l'exige.

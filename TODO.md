@@ -3,7 +3,6 @@
 Marqueurs `[À COMPLÉTER : ...]` présents dans les livrables :
 
 1. **Rôles des membres** — `[À COMPLÉTER : rôle]` × 6 sur la diapositive 2 (`presentation/build_presentation.py`, bloc « 2. Membres »).
-2. **Contributions des membres** — `[À COMPLÉTER : contribution de ce membre]` × 6 dans l'annexe C, Tableau 10 du rapport (`report/build_report.py`, fonction `section_annex`).
 
 Après modification : `python report\build_report.py` puis `python presentation\build_presentation.py`, et recopier les deux fichiers dans `submission/`.
 
