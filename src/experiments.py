@@ -1,8 +1,9 @@
-"""Balayages d'hyperparamètres (un facteur à la fois) et multi-graines.
+﻿"""Balayages d'hyperparamètres (un facteur à la fois) et multi-graines.
 
 Usage :
     python src/experiments.py                       # protocole complet (10 000 épisodes, 5 graines)
     python src/experiments.py --quick               # démonstration rapide (300 épisodes, 2 graines)
+    python src/experiments.py --episodes 30000 --eval-every 2500 --only REF,alpha_0.05,SARSA --out results/long
 """
 from __future__ import annotations
 
@@ -72,11 +73,14 @@ def run_job(job: tuple) -> dict:
             "success": res["success"], "evals": res["evals"], "q": res["q"]}
 
 
-def build_jobs(episodes: int, seeds: int, eval_every: int) -> list[tuple]:
+def build_jobs(episodes: int, seeds: int, eval_every: int,
+               only: set[str] | None = None) -> list[tuple]:
     """Liste des tâches (groupe, nom, config, graine, épisodes, eval_every)."""
     jobs = []
     for group, configs in GRID.items():
         for name, mods in configs.items():
+            if only and name not in only:
+                continue
             for seed in range(seeds):
                 jobs.append((group, name, replace(REFERENCE, **mods), seed, episodes, eval_every))
     return jobs
@@ -113,13 +117,15 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--quick", action="store_true", help="300 épisodes, 2 graines")
+    ap.add_argument("--only", default="", help="sous-ensemble de configurations, ex. REF,SARSA")
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
     if args.quick:
         args.episodes, args.seeds, args.eval_every = 300, 2, 100
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-    jobs = build_jobs(args.episodes, args.seeds, args.eval_every)
+    jobs = build_jobs(args.episodes, args.seeds, args.eval_every,
+                      set(args.only.split(",")) if args.only else None)
     log.info("%d entraînements (%d épisodes chacun)", len(jobs), args.episodes)
     with Pool(args.workers) as pool:
         results = pool.map(run_job, jobs, chunksize=1)

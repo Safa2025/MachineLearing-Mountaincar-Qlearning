@@ -1,4 +1,4 @@
-"""Génère toutes les figures à partir de results/ (aucune donnée n'est simulée ici).
+﻿"""Génère toutes les figures à partir de results/ (aucune donnée n'est simulée ici).
 
 Usage : python src/plots.py [--results results]
 """
@@ -39,20 +39,21 @@ def band(ax, curves: np.ndarray, label: str) -> None:
     ax.fill_between(x, mu - sd, mu + sd, alpha=0.18)
 
 
-def finish(ax, fig, path: Path, title: str, ylabel: str = "Récompense cumulée (moy. glissante 100)") -> None:
+def finish(ax, fig, path: Path, title: str, ylabel: str = "Récompense cumulée (moy. glissante 100)",
+           loc: str = "lower right", ncol: int = 1) -> None:
     ax.axhline(-110, color="k", ls="--", lw=1, label="seuil -110")
     ax.set_xlabel("Épisode"); ax.set_ylabel(ylabel); ax.set_title(title)
-    ax.legend(fontsize=8, loc="lower right"); fig.tight_layout()
+    ax.legend(fontsize=8, loc=loc, ncol=ncol); fig.tight_layout()
     fig.savefig(path, dpi=160); plt.close(fig)
 
 
 def fig_reference(C, F: Path) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     raw = C["REF__rewards"]
-    ax.plot(np.arange(1, raw.shape[1] + 1), raw[0], color="0.75", lw=0.4, label="brute (graine 0)")
+    ax.plot(np.arange(1, raw.shape[1] + 1), raw[0], color="0.6", lw=0.3, alpha=0.35, label="brute (graine 0)")
     band(ax, raw, "moy. glissante, moyenne ± é.-t. (5 graines)")
     ax.set_ylim(-205, -80)
-    finish(ax, fig, F / "fig01_courbe_reference.png", "Q-learning de référence (N=12, α_min=0,008, γ=0,99, ε_min=0,01, decay=100)")
+    finish(ax, fig, F / "fig01_courbe_reference.png", "Q-learning, configuration de référence de l'article")
 
 
 GROUPS = {
@@ -102,16 +103,16 @@ def fig_schedules(F: Path, episodes: int) -> None:
 def fig_q(q: np.ndarray, F: Path, tag: str, label: str, num: int) -> None:
     ext = [POS_MIN, POS_MAX, VEL_MIN, VEL_MAX]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.9))
-    v = q.max(-1).T
+    visited = np.abs(q).sum(-1).T > 0
+    v = np.where(visited, q.max(-1).T, np.nan)
     im = axes[0].imshow(v, origin="lower", extent=ext, aspect="auto", cmap="magma")
     fig.colorbar(im, ax=axes[0]).set_label("max_a Q(s,a)")
-    axes[0].set_title(f"Valeur max_a Q(s,a) — {label}")
-    visited = np.abs(q).sum(-1).T > 0
+    axes[0].set_title(f"max_a Q(s,a) — {label}")
     pol = np.where(visited, q.argmax(-1).T, np.nan)
     cmap = matplotlib.colors.ListedColormap(["tab:blue", "lightgray", "tab:orange"])
     im2 = axes[1].imshow(pol, origin="lower", extent=ext, aspect="auto", cmap=cmap, vmin=-0.5, vmax=2.5)
     cb = fig.colorbar(im2, ax=axes[1], ticks=[0, 1, 2]); cb.ax.set_yticklabels(ACTIONS)
-    axes[1].set_title(f"Politique gloutonne — {label} (blanc : non visité)")
+    axes[1].set_title(f"Politique gloutonne — {label}")
     for ax in axes:
         ax.set_xlabel("Position"); ax.set_ylabel("Vitesse"); ax.grid(False)
         ax.axvline(0.5, color="w" if ax is axes[0] else "k", ls="--", lw=0.8)
@@ -156,7 +157,9 @@ def fig_eval_curves(C, F: Path) -> None:
         mu, sd = e[..., 1].mean(0), e[..., 1].std(0)
         ax.errorbar(e[0, :, 0], mu, yerr=sd, label=lab, capsize=2, marker="o", ms=3)
     finish(ax, fig, F / "fig13_evaluation_gloutonne_pendant_entrainement.png",
-           "Retour glouton (20 épisodes) mesuré tous les 500 épisodes", "Retour moyen glouton")
+           "Retour glouton (20 épisodes) mesuré tous les 500 épisodes", "Retour moyen glouton",
+           loc="upper left", ncol=3)
+    ax.set_ylim(-205, -85)
 
 
 def fig_success(C, F: Path) -> None:
@@ -167,6 +170,19 @@ def fig_success(C, F: Path) -> None:
     ax.set_xlabel("Épisode"); ax.set_ylabel("Taux de réussite (moy. glissante 100)")
     ax.set_title("Taux d'atteinte du drapeau pendant l'entraînement"); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(F / "fig14_taux_reussite.png", dpi=160); plt.close(fig)
+
+
+def fig_long(R: Path, F: Path) -> None:
+    """Expérience longue (results/long) : 30 000 épisodes."""
+    L = R / "long" / "curves.npz"
+    if not L.exists():
+        return
+    C = np.load(L)
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    for n, lab in (("REF", "Q-learning réf. (α_min=0,008)"), ("alpha_0.05", "Q-learning α_min=0,05"), ("SARSA", "SARSA réf.")):
+        band(ax, C[f"{n}__rewards"], lab)
+    ax.set_ylim(-205, -80)
+    finish(ax, fig, F / "fig15_entrainement_long.png", "Entraînement long : 30 000 épisodes (5 graines)")
 
 
 def main() -> None:
@@ -187,7 +203,7 @@ def main() -> None:
     qb = np.load(R / "qtables" / f"{best.config}_seed{bseed}.npy")
     fig_q(qb, F, "meilleure", f"{best.config}, graine {bseed}", 11)
     traj = fig_trajectory(qb, F, f"{best.config}, graine {bseed}")
-    gif_agent(traj, F); fig_eval_curves(C, F); fig_success(C, F)
+    gif_agent(traj, F); fig_eval_curves(C, F); fig_success(C, F); fig_long(R, F)
     print(f"Figures écrites dans {F} (meilleure config : {best.config}, graine {bseed})")
 
 
