@@ -1,0 +1,7 @@
+2026-12-26 05:12:19,807 15 entraînements (30000 épisodes chacun)
+2026-12-26 05:20:04,064 Baseline aléatoire : {'mean': -200.0, 'std': 0.0, 'best': -200.0, 'success_rate': 0.0, 'mean_steps': 200.0}
+                      eval_mean  eval_mean_sd  eval_best_seed  eval_success  eval_steps  train_last100  train_best_rolling100  ep_to_threshold  seeds_reaching_threshold  ep_to_plateau  seconds
+group     config                                                                                                                                                                                
+reference REF           -145.06         27.17         -105.81          1.00      145.06        -145.53                -115.06          23550.0                         2         6591.8   261.96
+alpha     alpha_0.05    -143.48         10.59         -133.19          1.00      143.48        -144.35                -117.55              NaN                         0         3069.6   235.60
+algo      SARSA         -156.98         13.43         -137.56          0.93      156.98        -147.59                -117.40          13390.0                         2         1636.6   198.49
