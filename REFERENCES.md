@@ -31,5 +31,5 @@
 - pandas : https://pandas.pydata.org · reportlab : https://www.reportlab.com · python-pptx : https://python-pptx.readthedocs.io
 
 ## Ressources du module
-- Cours « Chapter 5: Reinforcement Learning » (ESPRIT), fichier `Reinforcment-Learning-1.pdf`.
+- Cours « Chapter 5: Reinforcement Learning » (ESPRIT, module Machine Learning avancé), support interne non redistribué.
 - Template de présentation « Ethics of Artificial Intelligence » (SlidesCarnival), polices Oswald et Montserrat (Google Fonts, licence OFL).

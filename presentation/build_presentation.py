@@ -1,7 +1,7 @@
 """Construit presentation/Presentation_Projet3_QLearning_MountainCar.pptx à partir du template.
 
 Usage : python presentation/build_presentation.py
-Le template « Ethics of Artificial Intelligence.pptx » (racine du projet) fournit fonds, polices
+Le template « Ethics of Artificial Intelligence.pptx » (presentation/template/) fournit fonds, polices
 (Oswald / Montserrat), décors et barre de navigation ; tous les chiffres sont lus dans results/.
 """
 
@@ -35,7 +35,7 @@ from pptx_tools import (
 
 ROOT = Path(__file__).resolve().parents[1]
 R, F = ROOT / "results", ROOT / "results" / "figures"
-TEMPLATE = ROOT / "Ethics of Artificial Intelligence.pptx"
+TEMPLATE = ROOT / "presentation" / "template" / "Ethics of Artificial Intelligence.pptx"
 OUT = ROOT / "presentation" / "Presentation_Projet3_QLearning_MountainCar.pptx"
 S = pd.read_csv(R / "summary.csv").set_index("config")
 META = json.loads((R / "meta.json").read_text(encoding="utf-8"))
