@@ -9,7 +9,7 @@ Apprendre à une voiture sous-motorisée à atteindre le drapeau (MountainCar-v0
 Chavali et al., IEEE MysuruCon 2022 (DOI 10.1109/MysuruCon55714.2022.9972352) : Q-learning + grille 12 × 12 (144 états × 3 actions), étude de 4 hyperparamètres (α 0,008 → 0,05 ; γ 0,99 → 0,55 ; decay 100 → 10 ; ε 0,01 → 0,1), meilleur score −108 (seuil −110). Limites : score non défini, une seule exécution, décroissance non formalisée, Tableau III qualitatif, 1,5 jour de calcul.
 
 ## 3. Environnement
-Gymnasium 1.4.0 : état (position ∈ [−1,2 ; 0,6], vitesse ∈ [−0,07 ; 0,07]), 3 actions, −1 par pas, fin si position ≥ 0,5 (terminated) ou 200 pas (truncated), départ uniforme dans [−0,6 ; −0,4] avec vitesse nulle, seuil −110.
+Gymnasium 1.4.0 : état (position ∈ [−1,2 ; 0,6], vitesse ∈ [−0,07 ; 0,07]), 3 actions, −1 par pas, fin si position ≥ 0,5 et vitesse ≥ 0 (terminated) ou 200 pas (truncated), départ uniforme dans [−0,6 ; −0,4] avec vitesse nulle, seuil −110.
 
 ## 4. Méthodologie et algorithmes
 - MDP (S, A, P, R, γ), équation d'optimalité de Bellman.
