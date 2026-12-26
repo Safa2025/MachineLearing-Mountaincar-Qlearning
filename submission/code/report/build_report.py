@@ -344,7 +344,7 @@ def section_lit() -> list:
                 "dans [−0,6 ; −0,4] avec vitesse nulle [6].",
                 "<b>Récompense</b> : la section « Values and Rewards » évoque une récompense liée à l'énergie, "
                 "alors que l'environnement standard ne donne que −1 par pas ; aucun <i>reward shaping</i> n'est décrit.",
-                "<b>Coût de calcul</b> : environ 1,5 jour sur un i7 pour une table de 432 valeurs, ce qui suggère "
+                "<b>Coût de calcul</b> : environ 1,5 jour sur un i7 (p. 3) pour une table de 432 valeurs, ce qui suggère "
                 "un très grand nombre d'épisodes non précisé.",
                 "<b>Tableau III qualitatif</b> : aucune mesure de mémoire, de temps ou de convergence n'est fournie.",
                 "<b>Conclusion en partie contredite par le Tableau II</b> : le texte (p. 4) affirme que le meilleur "
@@ -908,8 +908,8 @@ def section_results() -> list:
             "configurations : un résultat sur une seule graine, comme dans l'article, ne permet pas de conclure. "
             "Les temps mesurés (colonne <i>seconds</i> de <font face='Courier'>results/runs.csv</font>) ont été obtenus "
             "avec 11 processus concurrents sur un ordinateur portable ; ils ne sont pas comparables entre configurations. "
-            "Selon la charge de la machine, un épisode coûte entre ≈ 9 et 80 ms (2 000 épisodes en 41,5 s en exécution "
-            "isolée) : quelques minutes pour 10 000 épisodes, très loin du 1,5 jour de l'article. Enfin, la discrétisation uniforme gaspille des cases dans des zones "
+            "Une exécution de 10 000 épisodes y dure entre 100,6 s et 864,0 s selon la charge (≈ 10 à 86 ms par épisode) : quelques minutes, très loin du 1,5 jour annoncé par "
+            "l'article (p. 3). Enfin, la discrétisation uniforme gaspille des cases dans des zones "
             "inaccessibles et manque de résolution près des trajectoires utiles."
         ),
     ]

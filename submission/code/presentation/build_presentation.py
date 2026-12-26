@@ -302,7 +302,12 @@ def build() -> Deck:
             "0 : accélérer à gauche · 1 : ne rien faire · 2 : accélérer à droite",
         ),
         (1118, 1122, "RÉCOMPENSE", "−1 à chaque pas · « résolu » si moyenne sur 100 épisodes ≥ −110"),
-        (1119, 1123, "FIN D'ÉPISODE", "x ≥ 0,5 et v ≥ 0 → terminated · 200 pas → truncated (Gymnasium 1.4.0)"),
+        (
+            1119,
+            1123,
+            "FIN D'ÉPISODE",
+            "x ≥ 0,5 et v ≥ 0 → terminated · 200 pas → truncated (Gymnasium 1.4.0)",
+        ),
     ]
     for h, b, title, body in env:
         d.txt(6, h, title, size=26)
@@ -689,6 +694,15 @@ def main() -> None:
         "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
     )
     theme._blob = theme.blob.replace(b"Ethics of Artificial Intelligence", b"Q-Learning MountainCar")
+    # Navigation du template également traduite dans les mises en page (aucune trace anglaise).
+    nav_fr = {"HOME": "ACCUEIL", "ABOUT": "À PROPOS", "SERVICE": "MÉTHODE", "CONTACT": "CONTACT"}
+    for layout in d.prs.slide_layouts:
+        for sh in layout.shapes:
+            if sh.has_text_frame:
+                for para in sh.text_frame.paragraphs:
+                    for run in para.runs:
+                        if run.text.strip() in nav_fr:
+                            run.text = nav_fr[run.text.strip()]
     d.prs.core_properties.title = "Q-Learning tabulaire sur MountainCar-v0"
     d.prs.core_properties.author = ", ".join(n for n, _ in TEAM)
     d.prs.save(str(OUT))
