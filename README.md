@@ -41,7 +41,7 @@ Testé avec Python 3.14.7 sous Windows 11. Sous Linux/macOS : `source .venv/bin/
 | Tests unitaires | `python -m pytest -q tests` | < 1 s |
 | Un entraînement (référence) | `python src\train.py --episodes 10000 --seed 0 --out results\qtable_ref.npy` | ≈ 2 à 4 min |
 | Évaluer une Q-table | `python src\evaluate.py results\qtables\REF_seed0.npy` | ≈ 5 s |
-| Démonstration rapide | `python src\experiments.py --quick --out results_quick` | ≈ 3 à 4 min (207 s mesurées) |
+| Démonstration rapide | `python src\experiments.py --quick --out results_quick` | ≈ 1 à 4 min selon la charge (75 s et 207 s mesurées) |
 | Protocole complet (16 configs × 5 graines × 10 000 épisodes) | `python src\experiments.py` | ≈ 80 min |
 | Expérience longue (3 configs × 5 graines × 30 000 épisodes) | `python src\experiments.py --episodes 30000 --eval-every 2500 --only REF,alpha_0.05,SARSA --out results\long` | ≈ 10 à 40 min |
 | Figures | `python src\plots.py` | ≈ 1 min |

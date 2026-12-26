@@ -4,3 +4,6 @@ __pycache__/
 .github/modernize/
 *.pyc
 _render/
+results_quick/
+results_repro/
+*.log
