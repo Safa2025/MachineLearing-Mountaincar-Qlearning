@@ -7,6 +7,7 @@ Si s' est terminal (drapeau atteint, `terminated`), cible = 0.
 Si l'épisode est seulement tronqué (200 pas, `truncated`), s' n'est pas terminal :
 on conserve le bootstrap gamma * cible.
 """
+
 from __future__ import annotations
 
 import math
@@ -68,8 +69,16 @@ class TabularAgent:
             return int(self.rng.integers(N_ACTIONS))
         return self.greedy(s)
 
-    def update(self, s: tuple[int, int], a: int, r: float, s2: tuple[int, int],
-               a2: int | None, terminated: bool, alpha: float) -> float:
+    def update(
+        self,
+        s: tuple[int, int],
+        a: int,
+        r: float,
+        s2: tuple[int, int],
+        a2: int | None,
+        terminated: bool,
+        alpha: float,
+    ) -> float:
         """Applique une mise à jour TD et renvoie l'erreur TD."""
         if terminated:
             target = 0.0

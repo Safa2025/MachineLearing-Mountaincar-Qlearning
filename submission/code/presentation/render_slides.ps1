@@ -1,4 +1,4 @@
-﻿param([string]$pptx, [string]$out)
+param([string]$pptx, [string]$out)
 New-Item -ItemType Directory -Force $out | Out-Null
 $pp = New-Object -ComObject PowerPoint.Application
 $d = $pp.Presentations.Open((Resolve-Path $pptx).Path, $true, $false, $false)

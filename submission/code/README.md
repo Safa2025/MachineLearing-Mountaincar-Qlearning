@@ -63,7 +63,7 @@ Options utiles : `--workers N`, `--seeds K`, `--only REF,SARSA`. Dans le noteboo
 │   ├── evaluate.py      évaluation gloutonne, baseline aléatoire, CLI
 │   ├── experiments.py   balayages un facteur à la fois, multi-graines, CSV/NPZ/JSON
 │   └── plots.py         toutes les figures (+ GIF de l'agent)
-├── tests/test_core.py   10 tests pytest
+├── tests/test_core.py   15 tests pytest
 ├── notebooks/           notebook principal (sorties conservées) + script de génération
 ├── results/             runs.csv, summary.csv, meta.json, curves.npz, qtables/, figures/, long/
 ├── report/              générateur + Rapport_Projet3_QLearning_MountainCar.pdf
@@ -84,3 +84,7 @@ Options utiles : `--workers N`, `--seeds K`, `--only REF,SARSA`. Dans le noteboo
 ## Références
 
 Voir `REFERENCES.md` et la section 9 du rapport.
+
+## Faits vérifiés dans le code Gymnasium 1.4.0
+
+`gymnasium/envs/classic_control/mountain_car.py` : position [−1,2 ; 0,6] et vitesse [−0,07 ; 0,07] (l. 109–112), `Discrete(3)` (l. 129), fin si position ≥ 0,5 et vitesse ≥ goal_velocity = 0 (l. 146), récompense −1 (l. 148), état initial uniforme dans [−0,6 ; −0,4] (l. 165). La docstring (l. 93) indique à tort « default low=-0.6, high=-0.5 ». `max_episode_steps=200` et `reward_threshold=-110` sont définis dans `gymnasium/envs/__init__.py`.

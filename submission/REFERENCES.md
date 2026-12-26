@@ -24,7 +24,6 @@
 ## Travaux connexes cités par l'article
 - W. B. Knox, A. Setapen, P. Stone, « Reinforcement Learning with Human Feedback in Mountain Car », AAAI Spring Symposium, 2011.
 - F. Tao, Y. Cao, « Learn to Exceed: Stereo Inverse Reinforcement Learning with Concurrent Policy Optimization », arXiv:2009.09577 (2020) : https://arxiv.org/abs/2009.09577
-- B. Jang et al., « Q-Learning Algorithms: A Comprehensive Classification and Applications », IEEE Access 7 (2019) : https://doi.org/10.1109/ACCESS.2019.2941229
 
 ## Bibliothèques
 - NumPy : C. R. Harris et al., Nature 585, 357–362 (2020) — https://numpy.org

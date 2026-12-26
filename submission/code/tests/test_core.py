@@ -1,4 +1,5 @@
 """Tests rapides : discrétisation, décroissance et mise à jour de Q."""
+
 import sys
 from pathlib import Path
 
@@ -57,6 +58,27 @@ def test_terminal_has_no_bootstrap():
     ag.q[(1, 1)] = [9.0, 9.0, 9.0]
     ag.update((0, 0), 0, -1.0, (1, 1), a2=0, terminated=True, alpha=1.0)
     assert ag.q[0, 0, 0] == pytest.approx(-1.0)
+
+
+def test_truncation_keeps_bootstrap():
+    """Troncature (truncated) : l'état suivant n'est pas terminal, on garde gamma * max Q(s')."""
+    ag = _agent()
+    ag.q[(1, 1)] = [2.0, 4.0, 3.0]
+    ag.update((0, 0), 1, -1.0, (1, 1), a2=0, terminated=False, alpha=1.0)
+    assert ag.q[0, 0, 1] == pytest.approx(-1.0 + 0.9 * 4.0)
+
+
+@pytest.mark.parametrize("n", [8, 12, 20, 40])
+def test_discretize_random_observations_in_range(n):
+    """Toute observation de l'espace Gymnasium donne des indices dans [0, N-1]."""
+    from env_utils import make_env
+
+    space = make_env(0).observation_space
+    space.seed(0)
+    bins = make_bins(n)
+    for _ in range(2000):
+        i, j = discretize(space.sample(), bins)
+        assert 0 <= i < n and 0 <= j < n
 
 
 def test_greedy_policy_without_exploration():

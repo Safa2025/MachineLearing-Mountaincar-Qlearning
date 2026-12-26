@@ -1,4 +1,5 @@
 """Création de l'environnement MountainCar-v0, graines et discrétisation de l'état."""
+
 from __future__ import annotations
 
 import random
