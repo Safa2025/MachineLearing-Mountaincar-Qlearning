@@ -1002,12 +1002,13 @@ def section_annex() -> list:
         ["Évaluation intermédiaire", "20 épisodes tous les 500", "--eval-every"],
         ["Fenêtre glissante", "100 épisodes", "WINDOW"],
     ]
-    tasks = [["Membre", "Contribution"]] + [[m, "[À COMPLÉTER : contribution de ce membre]"] for m in TEAM]
     return [
         PageBreak(),
         p("Annexes", H1),
         p("A. Détail des hyperparamètres", H2),
-        p("Le Tableau 9 récapitule l'ensemble des paramètres du protocole et l'option de ligne de commande associée."),
+        p(
+            "Le Tableau 9 récapitule l'ensemble des paramètres du protocole et l'option de ligne de commande associée."
+        ),
         *table(hp, "Hyperparamètres et paramètres de protocole.", [3.6 * cm, 8 * cm, 4.4 * cm]),
         p("B. Instructions de reproduction (Windows PowerShell)", H2),
         Paragraph(
@@ -1017,10 +1018,7 @@ def section_annex() -> list:
             "python src\\plots.py<br/>python report\\build_report.py<br/>python presentation\\build_presentation.py",
             CODE,
         ),
-        p("C. Répartition des tâches", H2),
-        p("Le Tableau 10 est à compléter par l'équipe avant la remise."),
-        *table(tasks, "Répartition des tâches par membre.", [5 * cm, 11 * cm]),
-        p("D. Données brutes", H2),
+        p("C. Données brutes", H2),
         p(
             "Les résultats par graine sont dans <font face='Courier'>results/runs.csv</font>, les agrégats dans "
             "<font face='Courier'>results/summary.csv</font>, les courbes complètes dans "
