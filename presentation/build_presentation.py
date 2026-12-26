@@ -16,6 +16,7 @@ import pandas as pd
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.util import Inches
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -126,7 +127,12 @@ class Deck:
         for sh in self.nav_src.shapes:
             name = sh.text_frame.text.strip() if sh.has_text_frame else ""
             if name in ("HOME", "ABOUT", "SERVICE", "CONTACT", "LOGO") or sh.shape_id == 614:
-                self.s(k).shapes._spTree.append(copy.deepcopy(sh._element))
+                el = copy.deepcopy(sh._element)
+                ns = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
+                for blip in el.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}blip"):
+                    part = self.nav_src.part.related_part(blip.get(ns))
+                    blip.set(ns, self.s(k).part.relate_to(part, RT.IMAGE))
+                self.s(k).shapes._spTree.append(el)
 
 
 LRUNS = pd.read_csv(R / "long" / "runs.csv") if LONG is not None else None
