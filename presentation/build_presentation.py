@@ -175,7 +175,7 @@ def build() -> Deck:
     icon_ids = [1539, 1540, 1544, 1541, 1543, 1542]
     for (name, ini), (h, b), ic in zip(TEAM, label_ids, icon_ids):
         d.txt(2, h, name.upper(), size=24)
-        d.txt(2, b, "[À COMPLÉTER : rôle]", size=15)
+        delete(shape_by_id(s2, b))
         pic = shape_by_id(s2, ic)
         cx, cy = pic.left + pic.width // 2, pic.top + pic.height // 2
         delete(pic)
@@ -186,7 +186,6 @@ def build() -> Deck:
         sh = shape_by_id(s2, h)
         sh.text_frame.word_wrap = False
     place(shape_by_id(s2, 1527), 13.18, 3.66)
-    place(shape_by_id(s2, 1533), 13.18, 4.41)
     d.box(2, ["PRÉSENTATION", "DES MEMBRES"], 1.12, 1.3, 5.5, 1.8, size=40, font="Oswald", color=CYAN)
 
     # 3. Sommaire
@@ -633,7 +632,7 @@ def build() -> Deck:
 
 NOTES = {
     1: "Bonjour. Nous présentons le projet 3 : un agent Q-learning tabulaire pour MountainCar-v0, en reproduisant l'article de Chavali et al. (IEEE MysuruCon 2022).",
-    2: "Voici les six membres de l'équipe. Les rôles de chacun seront précisés ici (à compléter).",
+    2: "Voici les six membres de l'équipe du projet 3.",
     3: "Le plan suit trois temps : le contexte, l'approche, puis les résultats et leur discussion.",
     4: "MountainCar est un problème de récompense différée : la voiture doit reculer pour prendre de l'élan. L'état est continu, d'où la question centrale : une discrétisation tabulaire suffit-elle ? Nos objectifs : reproduire l'article et mesurer rigoureusement, sur cinq graines.",
     5: "L'article propose une grille 12 × 12 et annonce −108, proche du seuil −110. Il s'appuie sur Watkins et Sutton & Barto. Nous avons relevé plusieurs limites : score non défini, une seule exécution, décroissance non formalisée, tableau comparatif qualitatif.",
