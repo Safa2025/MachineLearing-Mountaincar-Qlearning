@@ -131,8 +131,4 @@ Attention : `python src\experiments.py` et `python src\plots.py` sans option `--
 - C. J. C. H. Watkins, P. Dayan, « Q-learning », Machine Learning 8, 1992 : [10.1007/BF00992698](https://doi.org/10.1007/BF00992698)
 - R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2e éd., MIT Press, 2018 : [incompleteideas.net/book/the-book-2nd.html](http://incompleteideas.net/book/the-book-2nd.html)
 
-La liste complète figure dans [`REFERENCES.md`](REFERENCES.md).
-
-## 10. Licence
-
-Aucune licence n'a été choisie par l'équipe à ce jour. Le PDF de l'article n'est pas inclus dans le dépôt (droits IEEE) : il est accessible par son DOI.
+La liste complète figure dans [`REFERENCES.md`](REFERENCES.md). Le PDF de l'article n'est pas inclus dans le dépôt (droits IEEE) : il est accessible par son DOI.
