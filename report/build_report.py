@@ -470,7 +470,10 @@ def section_method() -> list:
         ),
         p("4.5 Discrétisation tabulaire", H2),
         p(
-            "Chaque dimension est découpée en N intervalles uniformes sur les bornes exactes de l'espace d'observation "
+            "<b>Pourquoi.</b> Le Q-learning tabulaire stocke une valeur Q(s, a) par couple état-action ; or l'état "
+            "(position, vitesse) est continu, donc infini. Discrétiser ramène cet espace à un nombre fini de cases "
+            "et rend la table utilisable, au prix d'une approximation (deux états proches partagent la même valeur). "
+            "<b>Comment.</b> Chaque dimension est découpée en N intervalles uniformes sur les bornes exactes de l'espace d'observation "
             "(position [−1,2 ; 0,6], vitesse [−0,07 ; 0,07]) : largeur 0,15 en position et ≈ 0,0117 en vitesse pour "
             "N = 12. L'indice est obtenu par <font face='Courier'>np.digitize</font> sur les N − 1 seuils internes, ce "
             "qui place les bornes dans la première/dernière case sans débordement. La Q-table a la forme (N, N, 3), soit "
