@@ -1,9 +1,26 @@
+# Environnements virtuels
 .venv/
+venv/
+env/
+
+# Caches Python et outils
 __pycache__/
-.ipynb_checkpoints/
-.github/modernize/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Fichiers temporaires et de rendu
 _render/
+*.log
+*.tmp
+~$*
+.github/modernize/
+
+# Sorties régénérables (mode rapide, essais)
 results_quick/
 results_repro/
-*.log
+
+# Archives locales (hors dépôt)
+_archive/
+_archive_local/
