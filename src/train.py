@@ -1,4 +1,5 @@
 """Boucle d'entraînement Q-learning / SARSA sur MountainCar-v0."""
+
 from __future__ import annotations
 
 import argparse
@@ -16,8 +17,7 @@ from q_learning import AgentConfig, TabularAgent
 log = logging.getLogger("train")
 
 
-def train(cfg: AgentConfig, episodes: int, seed: int, eval_every: int = 0,
-          eval_episodes: int = 20) -> dict:
+def train(cfg: AgentConfig, episodes: int, seed: int, eval_every: int = 0, eval_episodes: int = 20) -> dict:
     """Entraîne un agent ; renvoie Q-table, récompenses, succès, pas et évaluations.
 
     Graines : `seed` pour numpy/random et l'espace d'actions, `seed*100003+ep` pour
@@ -50,8 +50,14 @@ def train(cfg: AgentConfig, episodes: int, seed: int, eval_every: int = 0,
         if eval_every and (ep + 1) % eval_every == 0:
             evals.append((ep + 1, run_greedy(agent.q, eval_episodes)["mean"]))
     env.close()
-    return {"q": agent.q, "rewards": rewards, "steps": steps, "success": success,
-            "evals": np.array(evals), "seconds": time.perf_counter() - t0}
+    return {
+        "q": agent.q,
+        "rewards": rewards,
+        "steps": steps,
+        "success": success,
+        "evals": np.array(evals),
+        "seconds": time.perf_counter() - t0,
+    }
 
 
 def main() -> None:
@@ -67,14 +73,17 @@ def main() -> None:
     ap.add_argument("--out", default="results/qtable.npy")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    cfg = AgentConfig(args.n_bins, args.alpha_min, args.gamma, args.epsilon_min,
-                      args.decay, args.algo)
+    cfg = AgentConfig(args.n_bins, args.alpha_min, args.gamma, args.epsilon_min, args.decay, args.algo)
     log.info("Configuration : %s, %d épisodes, graine %d", asdict(cfg), args.episodes, args.seed)
     res = train(cfg, args.episodes, args.seed)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     np.save(args.out, res["q"])
-    log.info("Fini en %.1f s ; moyenne des 100 derniers épisodes : %.2f ; Q-table -> %s",
-             res["seconds"], res["rewards"][-100:].mean(), args.out)
+    log.info(
+        "Fini en %.1f s ; moyenne des 100 derniers épisodes : %.2f ; Q-table -> %s",
+        res["seconds"],
+        res["rewards"][-100:].mean(),
+        args.out,
+    )
     log.info("Évaluation gloutonne : %s", run_greedy(res["q"]))
 
 

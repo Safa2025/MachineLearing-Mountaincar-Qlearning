@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+# générateurs de livrables : longues chaînes de texte en français
+"report/*.py" = ["E501"]
+"presentation/*.py" = ["E501"]
+"notebooks/*.py" = ["E501"]
+"*.ipynb" = ["E402"]
