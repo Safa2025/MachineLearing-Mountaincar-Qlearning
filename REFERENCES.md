@@ -1,7 +1,7 @@
 # Références et ressources
 
 ## Article de référence
-- S. T. Chavali, C. T. Kandavalli, Sugash T M, J. Amudha, « Modelling a Reinforcement Learning Agent for Mountain Car Problem Using Q-Learning With Tabular Discretization », 2022 IEEE 2nd Mysore Sub Section International Conference (MysuruCon). DOI : https://doi.org/10.1109/MysuruCon55714.2022.9972352
+- S. T. Chavali, C. T. Kandavalli, Sugash T M, J. Amudha, « Modelling a Reinforcement Learning Agent for Mountain Car Problem Using Q-Learning With Tabular Discretization », 2022 IEEE 2nd Mysore Sub Section International Conference (MysuruCon). DOI : https://doi.org/10.1109/MysuruCon55714.2022.9972352 Le PDF n'est pas publié dans ce dépôt (droits IEEE).
 
 ## Environnement et documentation
 - Gymnasium — Mountain Car (MountainCar-v0) : https://gymnasium.farama.org/environments/classic_control/mountain_car/
@@ -14,6 +14,7 @@
 - R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2e éd., MIT Press, 2018 : http://incompleteideas.net/book/the-book-2nd.html
 - C. J. C. H. Watkins, P. Dayan, « Q-learning », Machine Learning 8, 279–292 (1992) : https://doi.org/10.1007/BF00992698
 - G. A. Rummery, M. Niranjan, « On-line Q-learning using connectionist systems », CUED/F-INFENG/TR 166, 1994 (SARSA).
+- H. van Hasselt, « Double Q-learning », Advances in Neural Information Processing Systems 23, 2010, pp. 2613–2621 (biais de maximisation).
 - R. S. Sutton, « Generalization in Reinforcement Learning: Successful Examples Using Sparse Coarse Coding », NIPS 8, 1996.
 
 ## Perspectives (deep RL)
@@ -24,12 +25,13 @@
 ## Travaux connexes cités par l'article
 - W. B. Knox, A. Setapen, P. Stone, « Reinforcement Learning with Human Feedback in Mountain Car », AAAI Spring Symposium, 2011.
 - F. Tao, Y. Cao, « Learn to Exceed: Stereo Inverse Reinforcement Learning with Concurrent Policy Optimization », arXiv:2009.09577 (2020) : https://arxiv.org/abs/2009.09577
+- B. Jang, M. Kim, G. Harerimana, J. W. Kim, « Q-Learning Algorithms: A Comprehensive Classification and Applications », IEEE Access 7, 133653–133667 (2019) : https://doi.org/10.1109/ACCESS.2019.2941229
 
 ## Bibliothèques
 - NumPy : C. R. Harris et al., Nature 585, 357–362 (2020) — https://numpy.org
 - Matplotlib : J. D. Hunter, Computing in Science & Engineering 9(3), 2007 — https://matplotlib.org
-- pandas : https://pandas.pydata.org · reportlab : https://www.reportlab.com · python-pptx : https://python-pptx.readthedocs.io
+- pandas : https://pandas.pydata.org · ReportLab : https://www.reportlab.com · python-pptx : https://python-pptx.readthedocs.io
 
 ## Ressources du module
-- Cours « Chapter 5: Reinforcement Learning » (ESPRIT, module Machine Learning avancé), support interne non redistribué.
-- Template de présentation « Ethics of Artificial Intelligence » (SlidesCarnival), polices Oswald et Montserrat (Google Fonts, licence OFL).
+- Cours « Chapter 5: Reinforcement Learning » (fichier « Reinforcment-Learning-1.pdf », ESPRIT, module Machine Learning avancée, année universitaire 2026/2027), support interne, non publié dans ce dépôt. Le projet en reprend la notation : MDP (S, A, P, R, γ), politique π(a | s), équations de Bellman, différence temporelle, SARSA.
+- Présentation : design original réalisé pour le projet, sans modèle externe ; polices Montserrat (Google Fonts, licence OFL), Consolas et Segoe UI (fournies avec Windows). Rapport : polices Oswald et Montserrat (Google Fonts, licence OFL) et DejaVu.

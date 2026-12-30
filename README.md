@@ -1,19 +1,16 @@
 # Apprentissage par renforcement : Q-Learning tabulaire sur MountainCar-v0
 
-Projet 3 — Module Machine Learning avancé · ESPRIT · Année universitaire 2026/2027
+Projet 3 – Reinforcement Learning : Q-Learning (tabulaire) · Module Machine Learning avancée · ESPRIT · Année universitaire 2026/2027
 
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
-![Gymnasium](https://img.shields.io/badge/Gymnasium-1.4.0-0081A5)
+## 1. Présentation
 
-## 1. Description du projet
+**Problème.** Dans l'environnement `MountainCar-v0` de Gymnasium, une voiture sous-motorisée, placée au fond d'une vallée, doit atteindre le drapeau au sommet de la colline de droite. Son moteur est trop faible pour monter directement : l'agent doit apprendre à prendre de l'élan. Chaque pas coûte −1 et un épisode est tronqué après 200 pas. Il n'y a pas de jeu de données : les données sont générées par l'environnement.
 
-**Problème.** Dans l'environnement `MountainCar-v0` de Gymnasium, une voiture sous-motorisée, placée au fond d'une vallée, doit atteindre le drapeau au sommet de la colline de droite. Son moteur est trop faible pour monter directement : l'agent doit apprendre à prendre de l'élan en oscillant. Chaque pas coûte −1 et un épisode est tronqué après 200 pas.
+**Objectif.** Implémenter un agent Q-Learning tabulaire sur l'état continu discrétisé en N × N cases, étudier l'effet de chaque hyperparamètre (α, γ, décroissance de ε, N), comparer à SARSA et à une politique aléatoire, puis confronter les résultats à ceux de l'article de référence.
 
-**Objectif.** Implémenter un agent Q-learning tabulaire, discrétiser l'état continu (position, vitesse), reproduire le protocole de l'article de référence, puis analyser de façon critique les performances : récompense cumulée, moyenne glissante, convergence, taux de réussite et sensibilité aux hyperparamètres.
+**Article de référence.** S. T. Chavali, C. T. Kandavalli, Sugash T M, J. Amudha, « Modelling a Reinforcement Learning Agent for Mountain Car Problem Using Q-Learning With Tabular Discretization », IEEE MysuruCon 2022. DOI : [10.1109/MysuruCon55714.2022.9972352](https://doi.org/10.1109/MysuruCon55714.2022.9972352).
 
-**Article de référence.** S. T. Chavali, C. T. Kandavalli, Sugash T M, J. Amudha, « Modelling a Reinforcement Learning Agent for Mountain Car Problem Using Q-Learning With Tabular Discretization », 2022 IEEE 2nd Mysore Sub Section International Conference (MysuruCon). DOI : [10.1109/MysuruCon55714.2022.9972352](https://doi.org/10.1109/MysuruCon55714.2022.9972352).
-
-## 2. Équipe
+## 2. Équipe et encadrement
 
 - Jelassi Safa
 - Heni Mohamed Aziz
@@ -26,54 +23,60 @@ Encadrante : Setti Ghada
 
 ## 3. Résultats clés
 
-Évaluation gloutonne sur 100 épisodes, moyenne ± écart-type sur 5 graines, 10 000 épisodes d'entraînement (source : [`results/summary.csv`](results/summary.csv) et [`results/meta.json`](results/meta.json)).
+Score : retour moyen de la politique gloutonne sur 100 épisodes, moyenne ± écart-type entre 10 graines, après 10 000 épisodes d'entraînement. Source : [`results/summary.csv`](results/summary.csv), [`results/comparisons.csv`](results/comparisons.csv) et [`results/meta.json`](results/meta.json).
 
-| Configuration | Score glouton moyen | Réussite |
-|---|---|---|
-| Agent aléatoire | −200,0 | 0 % |
-| Réglage de l'article (N = 12, α_min = 0,008, γ = 0,99, ε_min = 0,01, decay = 100) | −160,6 ± 7,9 | 89 % |
-| Q-learning, α_min = 0,05 | −142,0 ± 5,9 | 100 % |
-| SARSA (même réglage que l'article) | −134,6 ± 18,7 | 100 % |
+| Configuration | Score glouton | Taux de réussite | Écart à la référence | Graines dont le score atteint −110 |
+|---|---|---|---|---|
+| Politique aléatoire | −200,0 ± 0,0 | 0 % | — | 0 / 10 |
+| Q-Learning, réglage de l'article (N = 12, α_min = 0,008, γ = 0,99, ε_min = 0,01, decay = 100) | −163,8 ± 10,4 | 93 % | — | 0 / 10 |
+| SARSA, réglage de l'article | −141,5 ± 17,8 | 95 % | +22,3 points, significatif (p = 0,003) | 0 / 10 |
+| Q-Learning, décroissance rapide de ε seul (decay de ε = 10) | −142,1 ± 17,7 | 93 % | +21,6 points, significatif (p = 0,004) | 0 / 10 |
+| Q-Learning, N = 40 | −199,2 ± 1,4 | 4 % | −35,4 points, significatif (p < 0,001) | 0 / 10 |
 
-- Avec 30 000 épisodes, la meilleure exécution (réglage de l'article, graine 2) atteint −105,8, sous le seuil de −110 ([`results/long/runs.csv`](results/long/runs.csv)).
-- Aucune configuration n'atteint −110 en moyenne sur les 5 graines ; l'article annonce −108 sur une seule exécution.
+- Le tableau montre la référence et les configurations dont l'écart à la référence est significatif ; les 19 configurations sont dans `results/summary.csv`. Un écart est dit significatif s'il dépasse l'écart-type entre graines et si le test de permutation donne p < 0,05.
+- Sur 190 tables Q apprises, 2 atteignent −110 en évaluation gloutonne ; aucune configuration ne l'atteint en moyenne.
+- L'article annonce −108 et −109 pour ses deux meilleurs réglages, à partir d'une seule exécution par réglage.
+
+Entraînement long (50 000 épisodes, 5 graines ; source : [`results/long/summary.csv`](results/long/summary.csv)) :
+
+| Configuration | Score glouton, 10 000 épisodes | Score glouton, 50 000 épisodes | Graines dont le score atteint −110 |
+|---|---|---|---|
+| référence (réglage de l'article) | −163,8 ± 10,4 | −144,4 ± 25,6 | 1 / 5 |
+| α_min = 0,05 | −153,5 ± 12,7 | −149,0 ± 10,0 | 0 / 5 |
+| SARSA | −141,5 ± 17,8 | −139,0 ± 5,1 | 0 / 5 |
 
 <p align="center">
   <img src="results/figures/fig01_courbe_reference.png" alt="Courbe d'apprentissage de la configuration de référence" width="48%">
-  <img src="results/figures/fig08_evaluation_configs.png" alt="Score glouton par configuration" width="48%">
+  <img src="results/figures/fig09_scores_configs.png" alt="Score glouton par configuration" width="48%">
 </p>
+
+L'interprétation, la comparaison avec l'article et les limites sont dans le rapport.
 
 ## 4. Structure du dépôt
 
 ```text
 .
-├── README.md               page d'accueil du dépôt
+├── README.md               présentation, installation, commandes
 ├── requirements.txt        dépendances aux versions épinglées
-├── pyproject.toml          configuration du linter (ruff)
-├── REFERENCES.md           article, environnement, documentation et ressources
-├── VALIDATION_S13.md       fiche de validation de la semaine 13 (questions/réponses)
+├── pyproject.toml          configuration de ruff (PEP 8) et de pytest
+├── REFERENCES.md           article, documentation Gymnasium, cours, bibliographie
 ├── src/
-│   ├── env_utils.py        création de l'environnement, graines, discrétisation
-│   ├── q_learning.py       agent Q-learning / SARSA tabulaire, décroissance de ε et α
-│   ├── train.py            entraînement d'un agent (ligne de commande)
-│   ├── evaluate.py         évaluation gloutonne d'une Q-table
-│   ├── experiments.py      protocole complet : 16 configurations × 5 graines
-│   └── plots.py            génération des figures
-├── tests/test_core.py      15 tests unitaires (discrétisation, mise à jour, décroissance)
-├── notebooks/              notebook de démonstration (mode rapide et mode complet)
-├── results/                CSV, courbes (.npz), Q-tables (.npy), figures, journaux
-│   └── long/               expérience longue (30 000 épisodes)
-├── report/                 rapport PDF final et sa source (build_report.py, pdf_style.py)
-├── presentation/           présentation PPTX finale, version allégée pour Canva, scripts
-│   └── template/           template PowerPoint utilisé pour générer la présentation
-└── assets/fonts/           polices du rapport (Oswald, Montserrat, DejaVu Sans)
+│   ├── env.py              environnement Gymnasium, graines, discrétisation N × N
+│   ├── agents.py           Q-Learning, SARSA, politique aléatoire, entraînement, évaluation
+│   ├── experiments.py      plan d'expériences, graines en parallèle, métriques, test de permutation
+│   └── plots.py            figures
+├── tests/test_core.py      30 tests (pytest)
+├── notebooks/              notebook principal, exécuté de haut en bas
+├── results/                CSV, courbes (.npz), tables Q (.npy), figures, journaux
+│   └── long/               entraînement long (50 000 épisodes)
+├── report/                 rapport PDF
+├── presentation/           présentation PPTX et version pour Canva
+└── assets/fonts/           police de la présentation (Montserrat)
 ```
 
 ## 5. Installation
 
-Python 3.14 (testé avec Python 3.14.7 sous Windows 11). L'installation des dépendances dans un environnement neuf a pris environ 7 minutes.
-
-Windows (PowerShell) :
+Python 3.14 (testé avec Python 3.14.7 sous Windows 11). Depuis la racine du projet, dans PowerShell :
 
 ```powershell
 python -m venv .venv
@@ -81,54 +84,54 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Linux / macOS (NON VÉRIFIÉ : seules les commandes Windows ont été exécutées) :
+Si PowerShell refuse d'exécuter le script d'activation, lancer d'abord `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`. L'installation dans un environnement vierge a pris ≈ 1,9 min.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+## 6. Commandes
 
-## 6. Utilisation
-
-Commandes à lancer depuis la racine du dépôt, environnement activé (chemins Windows ; remplacer `\` par `/` sous Linux/macOS). Les durées ont été mesurées sur un ordinateur portable et varient selon la charge.
+Toutes les commandes se lancent depuis la racine du projet, environnement activé. Les durées ont été mesurées sur un ordinateur portable (Intel Core i5-12450H, 12 processeurs logiques) ; elles dépendent de la charge de la machine.
 
 | Tâche | Commande | Durée mesurée |
 |---|---|---|
 | Tests unitaires | `python -m pytest -q tests` | ≈ 5 s |
-| Entraîner un agent (réglage de l'article) | `python src\train.py --episodes 10000 --seed 0 --out results_repro\qtable_ref.npy` | ≈ 4 min (236 s) |
-| Évaluer une Q-table | `python src\evaluate.py results\qtables\REF_seed0.npy` | ≈ 1 s |
-| Démonstration rapide des expériences | `python src\experiments.py --quick --out results_quick` | ≈ 1 à 4 min |
-| Figures de la démonstration rapide | `python src\plots.py --results results_quick` | ≈ 30 s |
-| Protocole complet (16 configurations × 5 graines × 10 000 épisodes) | `python src\experiments.py` | ≈ 80 min (NON VÉRIFIÉ lors du dernier test, résultats fournis dans `results/`) |
-| Expérience longue (3 configurations × 5 graines × 30 000 épisodes) | `python src\experiments.py --episodes 30000 --eval-every 2500 --only REF,alpha_0.05,SARSA --out results\long` | NON VÉRIFIÉ lors du dernier test (résultats fournis dans `results/long/`) |
-| Régénérer les figures du rapport | `python src\plots.py` | ≈ 30 s |
-| Régénérer le rapport PDF | `python report\build_report.py` | ≈ 10 s |
-| Régénérer la présentation | `python presentation\build_presentation.py` | ≈ 5 s |
-| Version allégée pour Canva | `python presentation\make_canva_version.py` | ≈ 20 s |
-| Exécuter le notebook (mode rapide, `QUICK = True` par défaut) | `python -m nbconvert --to notebook --execute --output-dir results_quick notebooks\projet_qlearning_mountaincar.ipynb` | ≈ 35 s |
+| Entraîner un agent (réglage de l'article, 10 000 épisodes) | `python src\agents.py --episodes 10000 --seed 0 --out results_demo\qtable_ref.npy` | ≈ 16 s |
+| Entraîner SARSA | `python src\agents.py --algo sarsa --episodes 10000 --seed 0` | ≈ 16 s |
+| Politique aléatoire | `python src\agents.py --algo random` | ≈ 1 s |
+| Évaluer une table Q | `python src\agents.py --evaluate results\qtables\REF_seed0.npy` | ≈ 1 s |
+| Démonstration rapide des expériences (1 000 épisodes, 2 graines) | `python src\experiments.py --quick --out results_quick` | ≈ 36 s |
+| Figures de la démonstration rapide | `python src\plots.py --results results_quick` | ≈ 22 s |
+| Protocole complet (19 configurations × 10 graines × 10 000 épisodes) | `python src\experiments.py` | ≈ 19 min (6 processus) |
+| Entraînement long (3 configurations × 5 graines × 50 000 épisodes) | `python src\experiments.py --long --out results\long` | ≈ 7,2 min (6 processus) |
+| Figures du rapport | `python src\plots.py` | ≈ 36 s |
+| Exécuter le notebook | `python -m nbconvert --to notebook --execute --inplace notebooks\projet_qlearning_mountaincar.ipynb` | ≈ 27 s |
 
-Attention : `python src\experiments.py` et `python src\plots.py` sans option `--out` / `--results` réécrivent les fichiers de `results/`. Le notebook peut aussi être ouvert dans VS Code ou Jupyter : `QUICK = True` lance une démonstration courte et relit les résultats complets déjà produits ; `QUICK = False` relance le protocole complet.
+Remarques :
+
+- `python src\experiments.py` et `python src\plots.py` sans option `--out` ou `--results` réécrivent `results/`. Si l'exécution est interrompue, les entraînements déjà terminés sont repris depuis `results/_cache/` à la relance ; ce dossier est supprimé à la fin d'une exécution complète.
+- Options utiles : `--seeds`, `--episodes`, `--workers`, `--only REF,SARSA` (voir `python src\experiments.py --help` et `python src\agents.py --help`).
+- Le notebook s'ouvre aussi dans VS Code ou Jupyter (Restart & Run All) ; il relit les résultats de `results/`.
+- Le protocole complet et l'entraînement long ont été mesurés avec 6 processus en parallèle (valeur par défaut de `--workers` : la moitié des processeurs logiques), pendant que la machine exécutait d'autres programmes. Sous Windows, lancer les expériences dans une fenêtre PowerShell visible : lors de nos essais, des processus lancés en arrière-plan ont été fortement ralentis par le système.
 
 ## 7. Reproductibilité
 
-- Graines : `set_global_seed(seed)` fixe `random` et `numpy` ; chaque épisode est réinitialisé avec `env.reset(seed=seed * 100003 + episode)` ; 5 graines (0 à 4) par configuration ; évaluation gloutonne sur les graines 10 000 à 10 099.
-- Versions : Python 3.14.7, Gymnasium 1.4.0, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2 (toutes épinglées dans [`requirements.txt`](requirements.txt) et enregistrées dans [`results/meta.json`](results/meta.json)).
-- Faits de l'environnement vérifiés dans le code de Gymnasium 1.4.0 (`envs/classic_control/mountain_car.py`) : position dans [−1,2 ; 0,6], vitesse dans [−0,07 ; 0,07], 3 actions, récompense −1 par pas, fin quand position ≥ 0,5 et vitesse ≥ 0, départ uniforme dans [−0,6 ; −0,4], troncature à 200 pas, seuil de réussite −110. La docstring de Gymnasium indique « high=-0.5 » dans un exemple, alors que le code utilise −0,4 ; cette incohérence est signalée dans le rapport.
+- Graines : pour une graine g, `random` et `numpy` sont fixés à g et l'épisode t est réinitialisé avec `env.reset(seed=100003 * g + t)` ; 10 graines (0 à 9) par configuration ; évaluation gloutonne sur les graines 10 000 à 10 099, identiques pour toutes les tables Q.
+- Versions épinglées dans [`requirements.txt`](requirements.txt) et enregistrées dans [`results/meta.json`](results/meta.json) : Python 3.14.7, Gymnasium 1.4.0, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2.
+- Aucun chemin absolu dans le code.
+- Vérification dans un environnement vierge (nouvel environnement virtuel, commandes de ce README) : faite le 30 décembre 2026 ; installation, 30 tests, entraînements, démonstration rapide, figures et notebook ont réussi. Les tables Q réentraînées avec la graine 0 (Q-Learning et SARSA) sont identiques, valeur par valeur, à `results/qtables/REF_seed0.npy` et `results/qtables/SARSA_seed0.npy`.
+- Valeurs de l'environnement vérifiées dans le code de Gymnasium 1.4.0 (`envs/classic_control/mountain_car.py`) : position dans [−1,2 ; 0,6], vitesse dans [−0,07 ; 0,07], 3 actions, récompense −1 par pas, fin quand position ≥ 0,5 et vitesse ≥ 0, départ uniforme dans [−0,6 ; −0,4], troncature à 200 pas, seuil −110.
 
 ## 8. Livrables
 
-- Rapport final : [`report/Rapport_Projet3_QLearning_MountainCar.pdf`](report/Rapport_Projet3_QLearning_MountainCar.pdf)
-- Présentation finale : [`presentation/Presentation_Projet3_QLearning_MountainCar.pptx`](presentation/Presentation_Projet3_QLearning_MountainCar.pptx) (version allégée pour Canva : [`presentation/Presentation_Projet3_QLearning_MountainCar_Canva.pptx`](presentation/Presentation_Projet3_QLearning_MountainCar_Canva.pptx))
-- Code source : [`src/`](src/) et [`notebooks/projet_qlearning_mountaincar.ipynb`](notebooks/projet_qlearning_mountaincar.ipynb)
+- Rapport : [`report/Rapport_Projet3_QLearning_MountainCar.pdf`](report/Rapport_Projet3_QLearning_MountainCar.pdf)
+- Présentation (PowerPoint, 16 diapositives : 4 pages communes et 2 pages par membre ; transitions en fondu, notes de l'orateur) : [`presentation/Presentation_Projet3_QLearning_MountainCar.pptx`](presentation/Presentation_Projet3_QLearning_MountainCar.pptx) ; copie pour l'import dans Canva : [`presentation/Presentation_Projet3_QLearning_MountainCar_Canva.pptx`](presentation/Presentation_Projet3_QLearning_MountainCar_Canva.pptx). Design original clair, sans modèle externe, aux couleurs choisies par l'équipe ; polices : Montserrat (fichiers dans `assets/fonts/`), Consolas et Segoe UI (fournies avec Windows)
+- Code : [`src/`](src/) et [`notebooks/projet_qlearning_mountaincar.ipynb`](notebooks/projet_qlearning_mountaincar.ipynb)
 - Références : [`REFERENCES.md`](REFERENCES.md)
-- Fiche de validation : [`VALIDATION_S13.md`](VALIDATION_S13.md)
 
 ## 9. Références
 
-- Chavali et al., 2022, MysuruCon : [10.1109/MysuruCon55714.2022.9972352](https://doi.org/10.1109/MysuruCon55714.2022.9972352)
+- S. T. Chavali et al., IEEE MysuruCon 2022 : [10.1109/MysuruCon55714.2022.9972352](https://doi.org/10.1109/MysuruCon55714.2022.9972352)
 - Documentation de MountainCar-v0 (Gymnasium) : [gymnasium.farama.org/environments/classic_control/mountain_car](https://gymnasium.farama.org/environments/classic_control/mountain_car/)
-- C. J. C. H. Watkins, P. Dayan, « Q-learning », Machine Learning 8, 1992 : [10.1007/BF00992698](https://doi.org/10.1007/BF00992698)
+- Cours « Chapter 5: Reinforcement Learning », module Machine Learning avancée, ESPRIT (support interne)
 - R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2e éd., MIT Press, 2018 : [incompleteideas.net/book/the-book-2nd.html](http://incompleteideas.net/book/the-book-2nd.html)
+- C. J. C. H. Watkins, P. Dayan, « Q-learning », Machine Learning 8, 1992 : [10.1007/BF00992698](https://doi.org/10.1007/BF00992698)
 
-La liste complète figure dans [`REFERENCES.md`](REFERENCES.md). Le PDF de l'article n'est pas inclus dans le dépôt (droits IEEE) : il est accessible par son DOI.
+La liste complète figure dans [`REFERENCES.md`](REFERENCES.md). Les PDF de l'article et du cours ne sont pas publiés dans ce dépôt (droits IEEE, support interne).

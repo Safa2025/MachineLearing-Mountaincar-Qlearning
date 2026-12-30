@@ -20,6 +20,12 @@ _render/
 # Sorties régénérables (mode rapide, essais)
 results_quick/
 results_repro/
+results_demo/
+results/_cache/
+results/long/_cache/
+
+# Dossier de remise (local)
+submission/
 
 # Archives locales (hors dépôt)
 _archive/
