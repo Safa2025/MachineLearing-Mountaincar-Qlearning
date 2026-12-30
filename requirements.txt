@@ -12,3 +12,5 @@ ipykernel==7.4.0
 reportlab==5.2.0
 python-pptx==1.0.2
 pymupdf==2.3
+# vérification du style (PEP 8)
+ruff==0.17.8
