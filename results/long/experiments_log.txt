@@ -1,0 +1,23 @@
+2026-12-30 19:17:52,782 15 entraînements : 3 configurations x 5 graines, 50000 épisodes chacun, 6 processus
+2026-12-30 19:20:09,405 [1/15] SARSA graine 1 (137 s écoulées)
+2026-12-30 19:20:40,467 [2/15] SARSA graine 0 (168 s écoulées)
+2026-12-30 19:20:41,084 [3/15] REF graine 0 (168 s écoulées)
+2026-12-30 19:20:42,108 [4/15] alpha_0.05 graine 0 (169 s écoulées)
+2026-12-30 19:20:44,835 [5/15] alpha_0.05 graine 1 (172 s écoulées)
+2026-12-30 19:20:53,625 [6/15] REF graine 1 (181 s écoulées)
+2026-12-30 19:23:18,328 [7/15] SARSA graine 2 (326 s écoulées)
+2026-12-30 19:23:22,465 [8/15] REF graine 2 (330 s écoulées)
+2026-12-30 19:23:25,673 [9/15] REF graine 3 (333 s écoulées)
+2026-12-30 19:23:27,200 [10/15] SARSA graine 3 (334 s écoulées)
+2026-12-30 19:23:27,531 [11/15] alpha_0.05 graine 2 (335 s écoulées)
+2026-12-30 19:23:29,472 [12/15] alpha_0.05 graine 3 (337 s écoulées)
+2026-12-30 19:25:01,700 [13/15] REF graine 4 (429 s écoulées)
+2026-12-30 19:25:01,800 [14/15] SARSA graine 4 (429 s écoulées)
+2026-12-30 19:25:03,737 [15/15] alpha_0.05 graine 4 (431 s écoulées)
+2026-12-30 19:25:05,234 Politique aléatoire : {'mean': -200.0, 'sd_between_seeds': 0.0, 'success_rate': 0.0, 'best_episode': -200.0, 'per_seed_mean': [-200.0, -200.0, -200.0, -200.0, -200.0], 'episodes_per_seed': 100}
+2026-12-30 19:25:05,237 Terminé en 432 s. Résumé :
+                      seeds  eval_mean  eval_mean_sd  eval_median_seed  eval_best_seed  eval_worst_seed  eval_success  seeds_solved_eval  train_final_level  train_final_level_sd  train_best_rolling100  train_success_rate  ep_first_success  ep_to_plateau  seeds_reaching_threshold  ep_to_threshold  env_steps  cpu_seconds  seconds
+group     config                                                                                                                                                                                                                                                                                                                         
+reference REF             5   -144.388        25.580           -148.00         -105.96          -174.96         0.856                  1           -137.112                19.038               -112.620               0.904             648.0        12176.0                         3          30701.0  7696516.2      156.519  160.897
+alpha     alpha_0.05      5   -149.028        10.009           -148.68         -137.75          -164.58         0.988                  0           -154.807                 7.248               -110.486               0.906             648.0         2527.0                         3          27977.0  7639245.8      150.403  153.956
+algo      SARSA           5   -138.952         5.113           -138.20         -132.27          -146.44         1.000                  0           -144.332                 6.698               -114.752               0.961             509.2         2456.0                         2          13390.0  7312041.0      138.184  141.302

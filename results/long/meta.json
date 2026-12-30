@@ -1,26 +1,50 @@
 {
-  "episodes": 30000,
-  "seeds": 5,
-  "eval_every": 2500,
+  "protocol": {
+    "episodes": 50000,
+    "seeds": 5,
+    "eval_every": 2500,
+    "eval_episodes": 100
+  },
+  "configs": [
+    "REF",
+    "alpha_0.05",
+    "SARSA"
+  ],
   "threshold": -110.0,
   "window": 100,
+  "plateau_fraction": 0.95,
+  "eval_episodes": 100,
   "random_baseline": {
     "mean": -200.0,
-    "std": 0.0,
-    "best": -200.0,
+    "sd_between_seeds": 0.0,
     "success_rate": 0.0,
-    "mean_steps": 200.0
+    "best_episode": -200.0,
+    "per_seed_mean": [
+      -200.0,
+      -200.0,
+      -200.0,
+      -200.0,
+      -200.0
+    ],
+    "episodes_per_seed": 100
   },
-  "python": "3.14.7",
-  "gymnasium": "1.4.0",
-  "numpy": "2.5.5",
-  "pandas": "3.1.2",
   "reference": {
     "n_bins": 12,
     "alpha_min": 0.008,
     "gamma": 0.99,
     "epsilon_min": 0.01,
     "decay": 100.0,
+    "epsilon_decay": null,
+    "alpha_decay": null,
     "algo": "qlearning"
-  }
+  },
+  "python": "3.14.7",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "workers": 6,
+  "wall_seconds": 432.4
 }

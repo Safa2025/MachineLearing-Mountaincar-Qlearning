@@ -1,0 +1,3 @@
+config,baseline,diff,sd_config,sd_baseline,welch_t,p_permutation,significant
+alpha_0.05,REF,-4.64,10.0095,25.58,-0.3777,0.7381,False
+SARSA,REF,5.436,5.1134,25.58,0.466,0.6508,False

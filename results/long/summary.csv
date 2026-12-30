@@ -1,4 +1,4 @@
-group,config,eval_mean,eval_mean_sd,eval_best_seed,eval_success,eval_steps,train_last100,train_best_rolling100,ep_to_threshold,seeds_reaching_threshold,ep_to_plateau,seconds
-reference,REF,-145.06,27.17,-105.81,1.0,145.06,-145.53,-115.06,23550.0,2,6591.8,261.96
-alpha,alpha_0.05,-143.48,10.59,-133.19,1.0,143.48,-144.35,-117.55,,0,3069.6,235.6
-algo,SARSA,-156.98,13.43,-137.56,0.93,156.98,-147.59,-117.4,13390.0,2,1636.6,198.49
+group,config,seeds,eval_mean,eval_mean_sd,eval_median_seed,eval_best_seed,eval_worst_seed,eval_success,seeds_solved_eval,train_final_level,train_final_level_sd,train_best_rolling100,train_success_rate,ep_first_success,ep_to_plateau,seeds_reaching_threshold,ep_to_threshold,env_steps,cpu_seconds,seconds
+reference,REF,5,-144.388,25.58,-148.0,-105.96,-174.96,0.856,1,-137.112,19.038,-112.62,0.904,648.0,12176.0,3,30701.0,7696516.2,156.519,160.897
+alpha,alpha_0.05,5,-149.028,10.009,-148.68,-137.75,-164.58,0.988,0,-154.807,7.248,-110.486,0.906,648.0,2527.0,3,27977.0,7639245.8,150.403,153.956
+algo,SARSA,5,-138.952,5.113,-138.2,-132.27,-146.44,1.0,0,-144.332,6.698,-114.752,0.961,509.2,2456.0,2,13390.0,7312041.0,138.184,141.302
