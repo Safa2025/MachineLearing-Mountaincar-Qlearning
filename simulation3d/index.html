@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MountainCar · Voyage au cœur du Q-Learning</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<body>
+<header>
+  <div class="brand"><svg width="43" height="34" viewBox="0 0 43 34" fill="none" stroke-width="3" stroke-linejoin="round"><path stroke="#58ecff" d="M2 28 17 4 26 19 32 10 42 28H2Z"/><path stroke="#fe70b8" d="M10 28 18 16 25 28"/></svg>MountainCar<span>v0</span></div>
+  <nav aria-label="Modes">
+    <button id="ascent" title="Montée en boucle (S)"><i data-icon="play"></i>Montée</button>
+    <button data-mode="0"><i data-icon="route"></i>Voyage</button>
+    <button data-mode="1"><i data-icon="flag"></i>Course</button>
+    <button data-mode="2"><i data-icon="cube"></i>Cerveau</button>
+  </nav>
+  <div class="tools">
+    <button id="renderer" title="Changer de rendu (G)">Vue 3D</button>
+    <button id="motion" title="Réduire les animations (M)" aria-label="Réduire les animations"><i data-icon="motion"></i></button>
+    <button id="full" title="Plein écran (F)" aria-label="Plein écran"><i data-icon="full"></i></button>
+  </div>
+</header>
+<main>
+  <div id="world"><canvas id="sky"></canvas>
+    <video id="rescue" src="MountainCar-Montee.mp4" muted playsinline autoplay loop controls></video>
+  </div>
+  <section id="intro" aria-live="polite">
+    <div id="kicker"></div><h1 id="title"></h1><p id="caption"></p>
+    <div id="info"></div>
+  </section>
+  <aside id="panel"></aside>
+  <div id="hud"></div><div id="status" role="status"></div>
+  <div id="source"></div>
+</main>
+<footer>
+  <div id="chapters" aria-label="Étapes du voyage"></div>
+  <div class="controls">
+    <div class="player">
+      <button id="play" aria-label="Lecture ou pause" title="Lecture ou pause (Espace)"></button>
+      <button id="reset" title="Rejouer (R)" aria-label="Rejouer"><i data-icon="reset"></i></button>
+      <select id="speed" aria-label="Vitesse de lecture"></select>
+    </div>
+    <div id="scrub"><label for="slider" id="label"></label><input type="range" id="slider" min="0" value="0"><output id="value"></output></div>
+    <div class="nexts">
+      <button id="back" title="Étape précédente (←)" aria-label="Étape précédente"><i data-icon="left"></i></button>
+      <button id="next"></button>
+    </div>
+  </div>
+</footer>
+<script src="vendor/three.js"></script><script src="data/sim_data.js"></script>
+<script src="js/physics.js"></script><script src="js/scene.js"></script><script src="js/road.js"></script>
+<script src="js/steps.js"></script><script src="js/charts.js"></script><script src="js/ui.js"></script>
+</body></html>
